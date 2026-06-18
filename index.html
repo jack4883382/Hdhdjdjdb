@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrimonio Nunzio & Carla</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-beige: #eadabe;
+            --dark-beige: #ceb893;
+            --gold: #c5a059;
+            --gold-light: #dfc48c;
+            --sage: #7d8c77;
+            --sage-light: #a3b19b;
+            --charcoal: #2c2c2c;
+            --ivory: #faf7f2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--ivory);
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+
+        /* --- INTRO AUDIO BANNER --- */
+        #audio-permission {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(250, 247, 242, 0.99);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            transition: opacity 0.8s ease;
+        }
+        #audio-permission h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+        #audio-permission p {
+            font-size: 14px;
+            margin-bottom: 30px;
+            color: var(--charcoal);
+            max-width: 300px;
+            line-height: 1.6;
+        }
+        .enter-btn {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-family: 'Cinzel', serif;
+            font-size: 15px;
+            letter-spacing: 2px;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+            transition: transform 0.3s ease;
+        }
+        .enter-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- AUDIO CONTROLLER --- */
+        #music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 999;
+            background: rgba(250, 247, 242, 0.85);
+            border: 1px solid var(--gold);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            color: var(--gold);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* --- BUSTA ANIMATA VINTAGE --- */
+        #envelope-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--ivory);
+            z-index: 9990;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            perspective: 1500px;
+            overflow: hidden;
+        }
+
+        .envelope {
+            position: relative;
+            width: 350px;
+            height: 520px;
+            background-color: var(--primary-beige);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            border-radius: 4px;
+            transform-style: preserve-3d;
+            transition: transform 1.2s ease;
+            cursor: pointer;
+        }
+
+        /* Texture carta ruvida tipo l'immagine allegata */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top:0; left:0; width:100%; height:100%;
+            background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.03) 100%);
+            pointer-events: none;
+            z-index: 12;
+        }
+
+        .envelope .front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            background: var(--primary-beige);
+            border: 1px solid var(--dark-beige);
+            border-radius: 4px;
+        }
+
+        /* Linee della busta incrociata posteriore come da foto */
+        .envelope .front::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0; height: 65%;
+            background: linear-gradient(to top right, var(--dark-beige) 49.5%, transparent 50%),
+                        linear-gradient(to top left, var(--dark-beige) 49.5%, transparent 50%);
+            background-size: 50% 100%;
+            background-repeat: no-repeat;
+            background-position: left bottom, right bottom;
+            z-index: 2;
+            opacity: 0.8;
+        }
+
+        .envelope .front::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0; height: 50%;
+            background: linear-gradient(to top right, rgba(0,0,0,0.02) 50%, transparent 50%),
+                        linear-gradient(to top left, rgba(0,0,0,0.02) 50%, transparent 50%);
+            background-size: 50% 100%;
+            background-repeat: no-repeat;
+            background-position: left bottom, right bottom;
+            z-index: 3;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 55%;
+            background: var(--primary-beige);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            z-index: 15;
+            transition: transform 0.8s ease 0.4s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            width: 75px;
+            height: 75px;
+            background: radial-gradient(circle, #dfc48c 0%, #b8934b 100%);
+            border-radius: 50%;
+            z-index: 20;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.25), inset 0 2px 4px rgba(255,255,255,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 22px;
+            letter-spacing: 1px;
+            transition: all 0.5s ease;
+            text-shadow: 1px 2px 3px rgba(0,0,0,0.4);
+            border: 2px solid #ceb893;
+        }
+
+        .seal::after {
+            content: '';
+            position: absolute;
+            width: 80%; height: 80%;
+            border: 1px dashed rgba(255,255,255,0.4);
+            border-radius: 50%;
+        }
+
+        /* Animazione apertura */
+        .envelope.open .seal {
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+        }
+
+        .envelope.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope.open {
+            transform: translateY(100%) scale(0.85);
+            opacity: 0;
+            transition: transform 1.2s ease 0.9s, opacity 1s ease 1.1s;
+        }
+
+        /* --- SITO PRINCIPALE --- */
+        #main-content {
+            display: block;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            position: relative;
+            background: var(--ivory);
+        }
+
+        .page-border {
+            position: fixed;
+            top: 12px; bottom: 12px; left: 12px; right: 12px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            pointer-events: none;
+            z-index: 90;
+        }
+
+        /* --- HERO SECTION SENZA FOTO - SFONDO ACQUERELLO FLOREALE + FEDI --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #ffffff 0%, #faf5eb 100%);
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        /* Grafica artistica di sfondo basata sull'immagine allegata */
+        .hero-graphic-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            box-sizing: border-box;
+        }
+
+        /* Magnolia/Fiori bianchi in alto a sinistra */
+        .hero-graphic-bg::before {
+            content: '';
+            position: absolute;
+            top: -20px; left: -20px;
+            width: 260px; height: 260px;
+            background: url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=400&auto=format&fit=crop') no-repeat;
+            background-size: contain;
+            opacity: 0.18;
+            filter: grayscale(20%) sepia(10%);
+        }
+
+        /* Fedi dorate e fiori in basso a destra */
+        .hero-graphic-bg::after {
+            content: '';
+            position: absolute;
+            bottom: -30px; right: -20px;
+            width: 280px; height: 280px;
+            background: url('https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?q=80&w=400&auto=format&fit=crop') no-repeat;
+            background-size: contain;
+            opacity: 0.15;
+            transform: rotate(-15deg);
+        }
+
+        /* Venature d'oro astratte */
+        .gold-veins {
+            position: absolute;
+            top: 10%; right: 5%;
+            width: 200px; height: 150px;
+            border-top: 1px dashed rgba(197, 160, 89, 0.25);
+            border-right: 1px dashed rgba(197, 160, 89, 0.2);
+            border-radius: 50% 40% 0 0;
+            transform: rotate(25deg);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .wedding-title {
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            letter-spacing: 7px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            color: var(--gold);
+            font-weight: 600;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 44px;
+            line-height: 1.3;
+            margin-bottom: 25px;
+            color: #3a3224;
+            text-shadow: 1px 1px 1px rgba(255,255,255,0.8);
+        }
+
+        .colombe-container {
+            height: 35px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .dove {
+            font-size: 18px;
+            color: var(--sage);
+            display: inline-block;
+            animation: floatDove 4s ease-in-out infinite alternate;
+        }
+
+        .hero-date {
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            letter-spacing: 3px;
+            border-top: 1px solid rgba(197, 160, 89, 0.3);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+            padding: 10px 25px;
+            display: inline-block;
+            margin-bottom: 35px;
+            color: var(--charcoal);
+        }
+
+        /* --- SEZIONI DI TESTO --- */
+        .section {
+            padding: 60px 20px;
+            text-align: center;
+            background: var(--ivory);
+            position: relative;
+            z-index: 5;
+        }
+
+        .section.alt {
+            background: #f5f1e8;
+        }
+
+        .sec-heading {
+            font-family: 'Cinzel', serif;
+            font-size: 19px;
+            color: var(--gold);
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .sec-heading::after {
+            content: '🌿';
+            display: block;
+            font-size: 13px;
+            margin-top: 5px;
+            color: var(--sage);
+        }
+
+        .story-text {
+            font-size: 14.5px;
+            line-height: 1.8;
+            font-style: italic;
+            max-width: 450px;
+            margin: 0 auto;
+            color: #555;
+            padding: 0 10px;
+        }
+
+        /* --- TIMER --- */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 15px auto 0 auto;
+            max-width: 320px;
+        }
+
+        .time-box {
+            background: white;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            border-radius: 6px;
+            padding: 10px;
+            min-width: 68px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.02);
+        }
+
+        .time-num {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .time-lbl {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--sage);
+            margin-top: 4px;
+        }
+
+        /* --- AGENDA E DETTAGLI --- */
+        .agenda-item {
+            margin-bottom: 45px;
+            padding: 0 10px;
+        }
+
+        .agenda-icon {
+            font-size: 26px;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .agenda-title {
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            color: var(--charcoal);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .agenda-time {
+            font-size: 13.5px;
+            color: var(--sage);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .agenda-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .maps-iframe {
+            width: 100%;
+            max-width: 340px;
+            height: 190px;
+            border: 1px solid var(--dark-beige);
+            border-radius: 6px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+        }
+
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 9px 20px;
+            font-size: 12.5px;
+            font-family: 'Cinzel', serif;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .btn-link:hover {
+            background-color: var(--gold);
+            color: white;
+        }
+
+        /* --- RSVP MODULO --- */
+        .rsvp-form {
+            max-width: 340px;
+            margin: 25px auto 0 auto;
+            text-align: left;
+            background: white;
+            padding: 25px;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid rgba(197, 160, 89, 0.15);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--sage);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid var(--dark-beige);
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13.5px;
+            background-color: var(--ivory);
+            color: var(--charcoal);
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--gold);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: white;
+            border: none;
+            padding: 13px;
+            font-family: 'Cinzel', serif;
+            font-size: 13.5px;
+            letter-spacing: 1.5px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-align: center;
+            display: block;
+            text-decoration: none;
+        }
+
+        /* --- NOTA REGALO --- */
+        .gift-card {
+            background: white;
+            border: 1px dashed var(--gold);
+            padding: 25px;
+            max-width: 340px;
+            margin: 0 auto;
+            border-radius: 6px;
+        }
+        .gift-card i {
+            font-size: 22px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        /* --- ANIMAZIONE RISO --- */
+        #rice-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* --- FUOCHI D'ARTIFICIO --- */
+        #fw-canvas {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .footer-section {
+            position: relative;
+            background-color: #161513;
+            color: #fff;
+            padding: 70px 20px;
+            overflow: hidden;
+        }
+        .footer-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- KEYFRAMES --- */
+        @keyframes floatDove {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-4px) rotate(2deg); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 360px) {
+            .names { font-size: 36px; }
+            .envelope { width: 300px; height: 450px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- EFFETTO CADUTA RISO -->
+    <canvas id="rice-canvas"></canvas>
+
+    <!-- TRACCIA AUDIO PIANOFORTE DELICATA E RILASSANTE -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- AUDIO PERMISSION OVERLAY -->
+    <div id="audio-permission">
+        <h2>Il Nostro Sogno d'Amore</h2>
+        <p>Per ascoltare la melodia al pianoforte del nostro invito e vivere l'esperienza premium, premi il pulsante.</p>
+        <button class="enter-btn" onclick="initializeExperience()">APRI L'INVITO</button>
+    </div>
+
+    <!-- CONTROLLO MUSICA FLOATING -->
+    <div id="music-control" onclick="toggleMusic()">
+        <i id="music-icon" class="fas fa-music"></i>
+    </div>
+
+    <!-- BUSTA DIGITALE VERTICALE BEIGE CON CERALACCA "NC" -->
+    <div id="envelope-container">
+        <div class="envelope" onclick="openEnvelope(this)">
+            <div class="flap"></div>
+            <div class="seal">NC</div>
+            <div class="front">
+                <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; height:100%; padding:20px; box-sizing:border-box; padding-bottom:120px;">
+                    <span style="font-family:'Cinzel'; font-size:11px; letter-spacing:4px; color:var(--gold); margin-bottom:12px;">INVITO A NOZZE</span>
+                    <span style="font-family:'Great Vibes'; font-size:28px; color:#3a3224; text-align:center;">Nunzio & Carla</span>
+                    <span style="font-size:10px; letter-spacing:2px; color:var(--sage); margin-top:25px; text-transform:uppercase;">Toccca per aprire</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SITO PRINCIPALE DELL'INVITO -->
+    <div id="main-content">
+        <div class="page-border"></div>
+
+        <!-- HERO SECTION ELEGANTE CON SFONDO ACQUERELLO FLOREALE E FEDI -->
+        <header class="hero">
+            <div class="hero-graphic-bg">
+                <div class="gold-veins"></div>
+            </div>
+            
+            <div class="hero-content">
+                <p class="wedding-title">Our Wedding</p>
+                <h1 class="names">Nunzio Caruso<br>&<br>Carla Gueli</h1>
+                <div class="colombe-container">
+                    <span class="dove"><i class="fas fa-dove"></i> &nbsp;&nbsp;&nbsp; <i class="fas fa-dove" style="transform: scaleX(-1);"></i></span>
+                </div>
+                <p class="hero-date">25 Maggio 2027</p>
+                
+                <!-- TIMER AUTOMATICO -->
+                <div class="countdown-container">
+                    <div class="time-box">
+                        <div id="days" class="time-num">00</div>
+                        <div class="time-lbl">Giorni</div>
+                    </div>
+                    <div class="time-box">
+                        <div id="hours" class="time-num">00</div>
+                        <div class="time-lbl">Ore</div>
+                    </div>
+                    <div class="time-box">
+                        <div id="minutes" class="time-num">00</div>
+                        <div class="time-lbl">Min</div>
+                    </div>
+                    <div class="time-box">
+                        <div id="seconds" class="time-num">00</div>
+                        <div class="time-lbl">Sec</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- SEZIONE LA NOSTRA STORIA -->
+        <section class="section">
+            <h2 class="sec-heading">La Nostra Storia</h2>
+            <p class="story-text">
+                "Un percorso nato mano nella mano, cresciuto nell'amore e nel rispetto reciproco. Oggi, con immensa gioia nei nostri cuori, abbiamo scelto di compiere il passo più importante davanti a Dio e a voi, le persone più speciali della nostra vita."
+            </p>
+        </section>
+
+        <!-- AGENDA DELLA GIORNATA CON MAPPE E PULSANTI DI NAVIGAZIONE -->
+        <section class="section alt">
+            <h2 class="sec-heading">L'Agenda del Giorno</h2>
+            
+            <!-- CHIESA -->
+            <div class="agenda-item">
+                <div class="agenda-icon"><i class="fas fa-church"></i></div>
+                <h3 class="agenda-title">La Cerimonia</h3>
+                <div class="agenda-time">Ore 15:30</div>
+                <p class="agenda-desc">
+                    Chiesa Madre - Maria Santissima d'Itria<br>
+                    Piazza Vittorio Emanuele, Niscemi (CL)
+                </p>
+                <iframe class="maps-iframe" src="https://maps.google.com/maps?q=Piazza%20Vittorio%20Emanuele,%20Niscemi&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                <br>
+                <a href="https://maps.google.com/maps?q=Piazza%20Vittorio%20Emanuele,%20Niscemi" target="_blank" class="btn-link">
+                    <i class="fas fa-location-dot"></i> Come Arrivare
+                </a>
+            </div>
+
+            <!-- RICEVIMENTO -->
+            <div class="agenda-item" style="margin-bottom:0;">
+                <div class="agenda-icon"><i class="fas fa-wine-glass-alt"></i></div>
+                <h3 class="agenda-title">Il Ricevimento</h3>
+                <div class="agenda-time">A seguire</div>
+                <p class="agenda-desc">
+                    Sala Ricevimenti La Rondine<br>
+                    Mirabella Imbaccari (CT)
+                </p>
+                <iframe class="maps-iframe" src="https://maps.google.com/maps?q=La%20Rondine,%20Mirabella%20Imbaccari&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                <br>
+                <a href="https://maps.google.com/maps?q=La%20Rondine,%20Mirabella%20Imbaccari" target="_blank" class="btn-link">
+                    <i class="fas fa-location-dot"></i> Come Arrivare
+                </a>
+            </div>
+        </section>
+
+        <!-- SEZIONE RSVP INTERATTIVA CON WHATSAPP -->
+        <section class="section">
+            <h2 class="sec-heading">Presenza ed RSVP</h2>
+            <p class="story-text" style="margin-bottom: 20px;">
+                Sarà un onore avervi con noi. Vi preghiamo gentilmente di dare conferma entro il <strong>2 Maggio 2027</strong>.
+            </p>
+
+            <div class="rsvp-form">
+                <div class="form-group">
+                    <label for="guest-name">Nome dell'Invitato / Famiglia</label>
+                    <input type="text" id="guest-name" placeholder="Es. Famiglia Rossi">
+                </div>
+                <div class="form-group">
+                    <label for="guest-count">Numero dei Partecipanti</label>
+                    <select id="guest-count">
+                        <option value="1">1 Persona</option>
+                        <option value="2" selected>2 Persone</option>
+                        <option value="3">3 Persone</option>
+                        <option value="4">4 Persone</option>
+                        <option value="5">5+ Persone</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="guest-note">Note o Intolleranze alimentari</label>
+                    <input type="text" id="guest-note" placeholder="Es. Nessuna, Celiaco, ecc.">
+                </div>
+                <button type="button" class="btn-submit" onclick="sendRSVPViaWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Invia Conferma su WhatsApp
+                </button>
+            </div>
+        </section>
+
+        <!-- MESSAGGIO REGALU IN BUSTA -->
+        <section class="section alt">
+            <div class="gift-card">
+                <i class="fas fa-envelope-open-text"></i>
+                <h3 class="agenda-title" style="font-size:15px; color:var(--gold);">Un Piccolo Pensiero</h3>
+                <p class="story-text" style="font-size:13px; margin-top:10px;">
+                    «La vostra presenza sarà il nostro regalo più bello. Tuttavia, qualora desideriate omaggiarci con un pensiero, si gradisce regalo in busta.»
+                </p>
+            </div>
+        </section>
+
+        <!-- FOOTER PREMIUM CON FUOCHI D'ARTIFICIO -->
+        <footer class="footer-section">
+            <canvas id="fw-canvas"></canvas>
+            <div class="footer-content" style="text-align: center;">
+                <p style="font-family:'Great Vibes'; font-size:36px; color:var(--gold-light); margin-bottom:15px;">Vi Aspettiamo!</p>
+                <p style="font-family:'Cinzel'; font-size:12px; letter-spacing:3px; color:#aaa;">NUNZIO & CARLA • 2027</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- SCRIPT INTERATTIVI -->
+    <script>
+        const audio = document.getElementById('bg-music');
+        const audioPermission = document.getElementById('audio-permission');
+        const envelopeContainer = document.getElementById('envelope-container');
+        const mainContent = document.getElementById('main-content');
+        const musicControl = document.getElementById('music-control');
+        const musicIcon = document.getElementById('music-icon');
+
+        function initializeExperience() {
+            audio.play().then(() => {
+                musicControl.style.display = 'flex';
+            }).catch(e => {
+                console.log("Riproduzione audio guidata dall'utente.");
+                musicControl.style.display = 'flex';
+            });
+            audioPermission.style.opacity = '0';
+            setTimeout(() => {
+                audioPermission.style.display = 'none';
+                envelopeContainer.style.display = 'flex';
+            }, 800);
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                musicIcon.className = 'fas fa-music';
+            } else {
+                audio.pause();
+                musicIcon.className = 'fas fa-pause';
+            }
+        }
+
+        function openEnvelope(envelopeElement) {
+            envelopeElement.classList.add('open');
+            setTimeout(() => {
+                envelopeContainer.style.opacity = '0';
+                mainContent.style.opacity = '1';
+                setTimeout(() => {
+                    envelopeContainer.style.display = 'none';
+                }, 1000);
+            }, 1800);
+        }
+
+        // --- CONTO ALLA ROVESCIA ---
+        const targetDate = new Date("May 25, 2027 15:30:00").getTime();
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference > 0) {
+                const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById('days').innerText = d < 10 ? '0' + d : d;
+                document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+                document.getElementById('minutes').innerText = m < 10 ? '0' + m : m;
+                document.getElementById('seconds').innerText = s < 10 ? '0' + s : s;
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // --- RSVP VIA WHATSAPP ---
+        function sendRSVPViaWhatsApp() {
+            const name = document.getElementById('guest-name').value.trim();
+            const count = document.getElementById('guest-count').value;
+            const note = document.getElementById('guest-note').value.trim();
+
+            if (!name) {
+                alert("Per favore, inserisci il tuo nome per confermare.");
+                return;
+            }
+
+            let message = `Ciao Nunzio e Carla, sono ${name}. Con immenso piacere confermo la nostra presenza al vostro matrimonio! Saremo in ${count} persone.`;
+            if (note) {
+                message += ` Note aggiuntive: ${note}`;
+            }
+
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/3288479970?text=${encodedMessage}`, '_blank');
+        }
+
+        // --- CANVA ANIMAZIONE RISO ---
+        const rCanvas = document.getElementById('rice-canvas');
+        const rCtx = rCanvas.getContext('2d');
+        let rParticles = [];
+
+        function resizeRiceCanvas() {
+            rCanvas.width = window.innerWidth;
+            rCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeRiceCanvas);
+        resizeRiceCanvas();
+
+        class RiceParticle {
+            constructor() {
+                this.x = Math.random() * rCanvas.width;
+                this.y = Math.random() * -rCanvas.height;
+                this.sizeW = Math.random() * 2 + 1.5;
+                this.sizeH = this.sizeW * 2.5;
+                this.speed = Math.random() * 1.5 + 1;
+                this.angle = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 2 - 1;
+            }
+            update() {
+                this.y += this.speed;
+                this.x += Math.sin(this.y / 30) * 0.4;
+                this.angle += this.rotationSpeed;
+                if (this.y > rCanvas.height) {
+                    this.y = -20;
+                    this.x = Math.random() * rCanvas.width;
+                }
+            }
+            draw() {
+                rCtx.save();
+                rCtx.translate(this.x, this.y);
+                rCtx.rotate(this.angle * Math.PI / 180);
+                rCtx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                rCtx.beginPath();
+                rCtx.ellipse(0, 0, this.sizeW / 2, this.sizeH / 2, 0, 0, 2 * Math.PI);
+                rCtx.fill();
+                rCtx.restore();
+            }
+        }
+
+        for (let i = 0; i < 40; i++) {
+            rParticles.push(new RiceParticle());
+        }
+
+        function animateRice() {
+            rCtx.clearRect(0, 0, rCanvas.width, rCanvas.height);
+            rParticles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateRice);
+        }
+        animateRice();
+
+        // --- ANIMAZIONE FUOCHI D'ARTIFICIO ---
+        const fCanvas = document.getElementById('fw-canvas');
+        const fCtx = fCanvas.getContext('2d');
+        let fwParticles = [];
+
+        function resizeFwCanvas() {
+            fCanvas.width = fCanvas.parentElement.clientWidth;
+            fCanvas.height = fCanvas.parentElement.clientHeight;
+        }
+        window.addEventListener('resize', resizeFwCanvas);
+        resizeFwCanvas();
+
+        class FwParticle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 2.5 + 1;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.01;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.03;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                fCtx.save();
+                fCtx.globalAlpha = this.alpha;
+                fCtx.fillStyle = this.color;
+                fCtx.beginPath();
+                fCtx.arc(this.x, this.y, 1.8, 0, Math.PI * 2);
+                fCtx.fill();
+                fCtx.restore();
+            }
+        }
+
+        function createFirework() {
+            const x = Math.random() * fCanvas.width;
+            const y = Math.random() * (fCanvas.height * 0.5) + 30;
+            const colors = ['#c5a059', '#dfc48c', '#ffffff', '#e4d3b2'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < 35; i++) {
+                fwParticles.push(new FwParticle(x, y, color));
+            }
+        }
+
+        setInterval(() => {
+            if(mainContent.style.opacity == '1') {
+                createFirework();
+            }
+        }, 3000);
+
+        function animateFireworks() {
+            fCtx.clearRect(0, 0, fCanvas.width, fCanvas.height);
+            fwParticles = fwParticles.filter(p => p.alpha > 0);
+            fwParticles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateFireworks);
+        }
+        animateFireworks();
+    </script>
+</body>
+</html>
